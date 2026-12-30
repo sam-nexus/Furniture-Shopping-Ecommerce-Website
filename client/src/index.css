@@ -1,0 +1,13 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-brand: #27160f;
+  --color-tan: #d9b38c;
+  --color-cream: #f9f5f0;
+}
+
+body {
+  @apply bg-cream text-brand dark:bg-[#17100c] dark:text-[#f6efe8];
+}

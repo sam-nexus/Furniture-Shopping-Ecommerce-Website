@@ -4,10 +4,9 @@ export const clamp = (quantity, stock) =>
 export function addItem(items, item) {
   if (item.stock < 1) return items;
   const found = items.find((i) => i.variantId === item.variantId);
-  if (!found) return [...items, { ...item, quantity: 1 }];
-  return items.map((i) =>
-    i === found ? { ...item, quantity: clamp(found.quantity + 1, item.stock) } : i,
-  );
+  const quantity = clamp((found?.quantity ?? 0) + (item.quantity ?? 1), item.stock);
+  if (!found) return [...items, { ...item, quantity }];
+  return items.map((i) => (i === found ? { ...item, quantity } : i));
 }
 
 export const setQuantity = (items, variantId, quantity) =>
@@ -15,3 +14,14 @@ export const setQuantity = (items, variantId, quantity) =>
 
 export const total = (items) =>
   items.reduce((sum, i) => sum + Math.round(i.price * 100) * i.quantity, 0) / 100;
+
+export const toItem = (product, variant, quantity = 1) => ({
+  variantId: variant.id,
+  slug: product.slug,
+  name: product.name,
+  colour: variant.colour,
+  price: Number(variant.price),
+  stock: variant.stock,
+  product_images: variant.product_images,
+  quantity,
+});

@@ -12,18 +12,15 @@ const {
   CHAPA_WEBHOOK_SECRET,
 } = process.env;
 
-if (!CHAPA_SECRET_KEY) throw new Error('Add CHAPA_SECRET_KEY to server/.env');
-
 const app = createApp({
   clientUrl: CLIENT_URL,
   webhookSecret: CHAPA_WEBHOOK_SECRET,
   catalog: createCatalog(supabase),
   users: createUsers(supabase),
-  checkout: createCheckout({
-    db: supabase,
-    chapa: createChapa(CHAPA_SECRET_KEY),
-    clientUrl: CLIENT_URL,
-  }),
+  content: supabase,
+  checkout:
+    CHAPA_SECRET_KEY &&
+    createCheckout({ db: supabase, chapa: createChapa(CHAPA_SECRET_KEY), clientUrl: CLIENT_URL }),
 });
 
 app.listen(PORT, () => console.log(`API running on http://localhost:${PORT}`));

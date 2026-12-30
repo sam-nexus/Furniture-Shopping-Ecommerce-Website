@@ -1,13 +1,26 @@
+@import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap');
 @import "tailwindcss";
 
 @custom-variant dark (&:where(.dark, .dark *));
 
-@theme {
+@theme inline {
   --color-brand: #27160f;
   --color-tan: #d9b38c;
   --color-cream: #f9f5f0;
+  --color-ink: var(--ink);
+  --color-page: var(--page);
+  --color-card: var(--card);
+  --color-muted: var(--muted);
+  --color-soft: var(--soft);
+  --color-line: var(--line);
+  --color-btn: var(--btn);
+  --color-btnink: var(--btnink);
+  --font-sans: 'Plus Jakarta Sans', sans-serif;
+  --font-display: 'Bricolage Grotesque', sans-serif;
 }
 
-body {
-  @apply bg-cream text-brand dark:bg-[#17100c] dark:text-[#f6efe8];
-}
+:root { --ink:#27160f; --page:#f9f5f0; --card:#fff; --muted:#6b5a50; --soft:#eee5dc; --line:#ddd3c9; --btn:#27160f; --btnink:#fff; }
+.dark { --ink:#f6efe8; --page:#17100c; --card:#241a14; --muted:#c3b2a5; --soft:#33261e; --line:#4a3a2f; --btn:#d9b38c; --btnink:#27160f; color-scheme: dark; }
+
+body { @apply bg-page font-sans text-ink; }
+h1, h2 { @apply font-display; }

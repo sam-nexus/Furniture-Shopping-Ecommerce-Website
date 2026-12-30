@@ -5,8 +5,9 @@ import { rateLimit } from 'express-rate-limit';
 import { catalogRoutes } from './routes/catalog.js';
 import { checkoutRoutes } from './routes/checkout.js';
 import { requireAuth, requireStaff } from './middleware/auth.js';
+import { contentRoutes } from './routes/content.js';
 
-export function createApp({ clientUrl = 'http://localhost:5173', catalog, users, checkout, webhookSecret } = {}) {
+export function createApp({ clientUrl = 'http://localhost:5173', catalog, users, checkout, webhookSecret, content } = {}) {
   const app = express();
 
   app.use(helmet());
@@ -19,7 +20,7 @@ export function createApp({ clientUrl = 'http://localhost:5173', catalog, users,
   });
 
   if (catalog) app.use('/api', catalogRoutes(catalog));
-
+  if (content) app.use('/api', contentRoutes(content));
   if (users) {
     app.get('/api/me', requireAuth(users), (req, res) => res.json(req.user));
     app.get('/api/admin/check', requireAuth(users), requireStaff, (req, res) => res.json({ ok: true }));

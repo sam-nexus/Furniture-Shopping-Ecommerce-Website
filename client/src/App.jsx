@@ -1,17 +1,24 @@
 import { BrowserRouter, Route, Routes } from 'react-router-dom';
-import Header from './components/Header';
+import StoreLayout from './components/StoreLayout';
 import AuthProvider from './context/AuthProvider';
 import CartProvider from './context/CartProvider';
 import WishlistProvider from './context/WishlistProvider';
 import Account from './pages/Account';
-import Admin from './pages/Admin';
+import AdminLayout from './pages/admin/AdminLayout';
+import Orders from './pages/admin/Orders';
+import Overview from './pages/admin/Overview';
+import ProductForm from './pages/admin/ProductForm';
+import Products from './pages/admin/Products';
+import Blog from './pages/Blog';
 import Cart from './pages/Cart';
+import Checkout from './pages/Checkout';
+import Contact from './pages/Contact';
+import Home from './pages/Home';
 import Login from './pages/Login';
+import PaymentResult from './pages/PaymentResult';
 import Product from './pages/Product';
 import Shop from './pages/Shop';
 import Wishlist from './pages/Wishlist';
-import Checkout from './pages/Checkout';
-import PaymentResult from './pages/PaymentResult';
 
 export default function App() {
   return (
@@ -19,18 +26,28 @@ export default function App() {
       <CartProvider>
         <WishlistProvider>
           <BrowserRouter>
-            <Header />
             <Routes>
-              <Route path="/" element={<Shop />} />
-              <Route path="/product/:slug" element={<Product />} />
-              <Route path="/cart" element={<Cart />} />
-              <Route path="/wishlist" element={<Wishlist />} />
-              <Route path="/checkout" element={<Checkout />} />
-              <Route path="/payment/:txRef" element={<PaymentResult />} />
-              <Route path="/login" element={<Login />} />
-              <Route path="/account" element={<Account />} />
-              <Route path="/admin" element={<Admin />} />
-              <Route path="*" element={<main className="p-10">Page not found</main>} />
+              <Route path="/admin" element={<AdminLayout />}>
+                <Route index element={<Overview />} />
+                <Route path="products" element={<Products />} />
+                <Route path="products/new" element={<ProductForm key="new" />} />
+                <Route path="products/:id" element={<ProductForm key="edit" />} />
+                <Route path="orders" element={<Orders />} />
+              </Route>
+              <Route element={<StoreLayout />}>
+                <Route path="/" element={<Home />} />
+                <Route path="/shop" element={<Shop />} />
+                <Route path="/blog" element={<Blog />} />
+                <Route path="/contact" element={<Contact />} />
+                <Route path="/product/:slug" element={<Product />} />
+                <Route path="/cart" element={<Cart />} />
+                <Route path="/checkout" element={<Checkout />} />
+                <Route path="/payment/:txRef" element={<PaymentResult />} />
+                <Route path="/wishlist" element={<Wishlist />} />
+                <Route path="/login" element={<Login />} />
+                <Route path="/account" element={<Account />} />
+                <Route path="*" element={<main className="p-10">Page not found</main>} />
+              </Route>
             </Routes>
           </BrowserRouter>
         </WishlistProvider>

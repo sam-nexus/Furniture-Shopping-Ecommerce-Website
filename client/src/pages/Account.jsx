@@ -3,7 +3,7 @@ import { Link, Navigate } from 'react-router-dom';
 import { useAuth } from '../context/authContext';
 import { supabase } from '../lib/supabase';
 
-const field = 'mt-1 block min-h-11 w-full rounded-lg border border-[#ddd3c9] px-3';
+const field = 'mt-1 block min-h-11 w-full rounded-lg border border-line px-3';
 
 export default function Account() {
   const { session, user, recovery } = useAuth();

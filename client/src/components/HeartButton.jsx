@@ -14,7 +14,7 @@ export default function HeartButton({ productId, name, className = '' }) {
       aria-label={`${saved ? 'Remove' : 'Add'} ${name} ${saved ? 'from' : 'to'} wishlist`}
       aria-pressed={saved}
       onClick={() => (user ? toggle(productId) : navigate('/login'))}
-      className={`grid size-11 place-items-center rounded-full border border-[#ddd3c9] bg-white text-brand ${className}`}
+      className={`grid size-11 place-items-center rounded-full border border-line bg-card text-ink ${className}`}
     >
       <Heart size={22} fill={saved ? 'currentColor' : 'none'} />
     </button>

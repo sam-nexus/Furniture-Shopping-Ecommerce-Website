@@ -1,9 +1,10 @@
 import { useState } from 'react';
-import { Link, Navigate } from 'react-router-dom';
+import { Navigate } from 'react-router-dom';
 import { useAuth } from '../context/authContext';
 import { supabase } from '../lib/supabase';
+import AdminLink from '../components/AdminLink';
 
-const field = 'mt-1 block min-h-11 w-full rounded-lg border border-line px-3';
+const field = 'mt-1 block min-h-11 w-full rounded-[10px] border border-line bg-card px-3';
 
 export default function Account() {
   const { session, user, recovery } = useAuth();
@@ -27,10 +28,10 @@ export default function Account() {
   };
 
   return (
-    <main className="mx-auto max-w-sm p-4 sm:py-10">
+    <main className="mx-auto my-10 max-w-md rounded-2xl bg-card p-6 sm:p-8">
       <h1 className="text-3xl font-bold">My account</h1>
       <p className="mt-2">{user.email}</p>
-      <Link to="/admin" className="inline-block py-3 underline">Admin area</Link>
+      <AdminLink userId={user.id} />
       <form onSubmit={changePassword} className="space-y-4">
         {!recovery && (
           <label className="block">Current password
@@ -40,7 +41,7 @@ export default function Account() {
         <label className="block">New password
           <input className={field} name="password" type="password" autoComplete="new-password" minLength={8} required />
         </label>
-        <button className="min-h-11 w-full rounded-lg bg-brand font-bold text-white dark:bg-tan dark:text-brand">Change password</button>
+        <button className="min-h-11 w-full rounded-[10px] bg-btn font-bold text-btnink">Change password</button>
       </form>
       {message && <p role="status" className="mt-4">{message}</p>}
       <button className="mt-6 min-h-11 underline" onClick={() => supabase.auth.signOut()}>Log out</button>

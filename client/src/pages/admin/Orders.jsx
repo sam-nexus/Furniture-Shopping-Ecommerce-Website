@@ -43,7 +43,11 @@ export default function Orders() {
           <div className="mt-3 space-y-2">
             <p>{new Date(o.created_at).toLocaleString('en-GB')}</p>
             <p>{o.phone}{o.email && ` · ${o.email}`}</p>
-            <p>{o.delivery_method === 'pickup' ? 'Branch pickup' : `Deliver to: ${o.address}`}</p>
+            <p>
+              {o.delivery_method === 'pickup'
+                ? `Pickup at: ${o.branch_name}`
+                : `Deliver to: ${o.delivery_area}, ${o.address} (fee ${money(o.delivery_fee)})`}
+            </p>
             {o.note && <p><b>Note:</b> {o.note}</p>}
             {o.order_items.map((i) => (
               <p key={i.id} className="border-t border-line pt-2">{i.quantity} × {i.product_name} · {money(i.unit_price)}</p>

@@ -37,7 +37,7 @@ export default function Login() {
   };
 
   return (
-    <main className="mx-auto max-w-sm p-4 sm:py-10">
+    <main className="mx-auto my-10 max-w-md rounded-2xl bg-card p-6 sm:p-8">
       <h1 className="text-3xl font-bold">{mode === 'signin' ? 'Sign in' : 'Create account'}</h1>
       <form onSubmit={submit} className="mt-6 space-y-4">
         <label className="block">Email

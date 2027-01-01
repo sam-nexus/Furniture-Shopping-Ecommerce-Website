@@ -19,6 +19,10 @@ import PaymentResult from './pages/PaymentResult';
 import Product from './pages/Product';
 import Shop from './pages/Shop';
 import Wishlist from './pages/Wishlist';
+import { Posts, Branches, Delivery } from './pages/admin/Lists';
+import Messages from './pages/admin/Messages';
+import NotFound from './pages/NotFound';
+import Policy from './pages/Policy';
 
 export default function App() {
   return (
@@ -33,6 +37,10 @@ export default function App() {
                 <Route path="products/new" element={<ProductForm key="new" />} />
                 <Route path="products/:id" element={<ProductForm key="edit" />} />
                 <Route path="orders" element={<Orders />} />
+                <Route path="delivery" element={<Delivery />} />
+                <Route path="branches" element={<Branches />} />
+                <Route path="messages" element={<Messages />} />
+                <Route path="blog" element={<Posts />} />
               </Route>
               <Route element={<StoreLayout />}>
                 <Route path="/" element={<Home />} />
@@ -46,7 +54,10 @@ export default function App() {
                 <Route path="/wishlist" element={<Wishlist />} />
                 <Route path="/login" element={<Login />} />
                 <Route path="/account" element={<Account />} />
-                <Route path="*" element={<main className="p-10">Page not found</main>} />
+                <Route path="/privacy" element={<Policy type="privacy" />} />
+                <Route path="/terms" element={<Policy type="terms" />} />
+                <Route path="/returns" element={<Policy type="returns" />} />
+                <Route path="*" element={<NotFound />} />
               </Route>
             </Routes>
           </BrowserRouter>

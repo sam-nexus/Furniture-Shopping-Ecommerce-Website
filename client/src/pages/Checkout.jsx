@@ -3,15 +3,23 @@ import { Link } from 'react-router-dom';
 import Summary from '../components/Summary';
 import { useAuth } from '../context/authContext';
 import { useCart } from '../context/cartContext';
+import { money } from '../lib/format';
+import { useApi } from '../lib/useApi';
 
 const field = 'mt-1 block min-h-11 w-full rounded-[10px] border border-line bg-card px-3 py-2';
 
 export default function Checkout() {
   const { session } = useAuth();
   const { items } = useCart();
+  const areas = useApi('/api/delivery-areas');
+  const branches = useApi('/api/branches');
   const [method, setMethod] = useState('delivery');
+  const [areaId, setAreaId] = useState('');
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
+
+  const area = areas.data?.find((a) => String(a.id) === areaId);
+  const fee = method === 'pickup' ? 0 : area && Number(area.fee);
 
   if (!items.length) {
     return <main className="p-10">Your cart is empty. <Link to="/shop" className="underline">Shop</Link></main>;
@@ -61,16 +69,32 @@ export default function Checkout() {
           </label>
           <fieldset>
             <legend>Receive your order</legend>
-            {[['delivery', 'Deliver to my address'], ['pickup', 'Pick up at a branch']].map(([value, label]) => (
+            {[['delivery', 'Deliver to my location'], ['pickup', 'Pick up at a branch']].map(([value, label]) => (
               <label key={value} className="flex min-h-11 items-center gap-2">
                 <input type="radio" checked={method === value} onChange={() => setMethod(value)} />
                 {label}
               </label>
             ))}
           </fieldset>
-          {method === 'delivery' && (
-            <label className="block">City and address
-              <input className={field} name="address" autoComplete="street-address" maxLength={250} required />
+          {method === 'delivery' ? (
+            <>
+              <label className="block">Delivery area
+                <select className={field} name="areaId" required value={areaId} onChange={(e) => setAreaId(e.target.value)}>
+                  <option value="">Choose your area</option>
+                  {areas.data?.map((a) => <option key={a.id} value={a.id}>{a.name} · {money(a.fee)}</option>)}
+                </select>
+              </label>
+              {areas.data?.length === 0 && <p>Delivery is not available yet. Please choose branch pickup.</p>}
+              <label className="block">Your exact location
+                <input className={field} name="address" autoComplete="street-address" placeholder="Street, building, landmark" maxLength={250} required />
+              </label>
+            </>
+          ) : (
+            <label className="block">Pickup branch
+              <select className={field} name="branchId" required defaultValue="">
+                <option value="">Choose a branch</option>
+                {branches.data?.map((b) => <option key={b.id} value={b.id}>{b.name} · {b.address}</option>)}
+              </select>
             </label>
           )}
           <label className="block">Order note (optional)
@@ -81,7 +105,7 @@ export default function Checkout() {
             {busy ? 'Opening Chapa...' : 'Pay with Chapa'}
           </button>
         </form>
-        <Summary items={items}>
+        <Summary items={items} fee={fee}>
           <span className="text-sm text-muted">No account needed. You finish paying on Chapa’s secure page.</span>
         </Summary>
       </div>

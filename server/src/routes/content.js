@@ -14,6 +14,12 @@ export function contentRoutes(db) {
     res.json(unwrap(await db.from('branches').select('id, name, address, phone, hours, map_url').order('id')));
   });
 
+    router.get('/delivery-areas', async (req, res) => {
+    res.json(
+      unwrap(await db.from('delivery_areas').select('id, name, fee').eq('is_active', true).order('name')),
+    );
+  });
+
   router.get('/posts', async (req, res) => {
     res.json(
       unwrap(

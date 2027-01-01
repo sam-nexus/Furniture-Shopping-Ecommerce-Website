@@ -18,13 +18,17 @@ export function parseOrder(body = {}) {
     address: text(body.address, 250) || null,
     note: text(body.note, 500) || null,
     items: Array.isArray(body.items) ? body.items : [],
+    areaId: Number(body.areaId) || null,
+    branchId: Number(body.branchId) || null,
   };
 
   if (!order.name) throw fail('Enter your name');
   if (!order.phone) throw fail('Enter a phone number like 09XXXXXXXX');
   if (order.email && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(order.email)) throw fail('Check your email');
   if (!['delivery', 'pickup'].includes(order.method)) throw fail('Choose delivery or pickup');
+  if (order.method === 'delivery' && !order.areaId) throw fail('Choose a delivery area');
   if (order.method === 'delivery' && !order.address) throw fail('Enter your delivery address');
+  if (order.method === 'pickup' && !order.branchId) throw fail('Choose a pickup branch');
 
   const valid = (i) =>
     Number.isInteger(i?.variantId) && Number.isInteger(i.quantity) && i.quantity > 0 && i.quantity < 100;
